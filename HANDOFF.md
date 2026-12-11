@@ -41,7 +41,7 @@ Twelve nav buttons: Today, Plan Month, Shop, Kitchen, Meals, Storage, Prices, Wo
 ## Known gaps and risks
 - Built for one person's plan. A new user cannot set their own calories, macros, foods, budget or equipment. This is the biggest blocker to selling it.
 - Meal prep and workouts share one file. They may work better as two apps, or one app with two clear halves. Decide after the market research.
-- No tests yet.
+- Tests: `npm test` covers every section, the logs, persistence, failed saves and local dates. CI runs them on every push.
 - Emoji icons and the old look. The Graphite redesign is pending (starter prompt 3).
 - No account and no sync. Backup is not built yet; add it the same way as Wardrobe and Skincare.
 

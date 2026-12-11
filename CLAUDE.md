@@ -17,7 +17,7 @@ The owner will upload a cookbook as the source library for more recipes. Until t
 - Do not rename any of these. Migrate old shapes if a field changes.
 
 ## Test
-There are no tests yet. Starter prompt 2 in `docs/PROMPTS.md` adds them, modelled on the Wardrobe- and SKINCARE repos.
+`npm install` once, then `npm test` (jsdom, `tests/app.test.js`). GitHub Actions runs it on every push. The tests seed old saved data and run the clock at 9:30 pm Texas time to catch UTC date bugs.
 
 ## Hard rules (every change)
 1. The app is one self-contained file: `index.html` at the repo root. No build step, no external scripts except the Google Fonts link. It must work offline.
