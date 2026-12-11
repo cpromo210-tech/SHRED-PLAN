@@ -3,7 +3,7 @@
 Read `CLAUDE.md` first.
 
 ## Status
-- Not on GitHub yet. The file lived only in Claude chats until now. Starter prompt 1 creates the `SHRED-PLAN` repo and turns on GitHub Pages.
+- On GitHub with Pages live. Starter prompts 1 to 3 are done (Dec 10, 2026): repo, tests, Graphite redesign. Restore point for the pre-redesign v5: tag `keep-20261210`.
 - `index.html` is Shred Plan v5 (about 371 KB, photos and fonts inlined).
 - The month's grocery cost in the plan is $219.57.
 
@@ -18,7 +18,7 @@ Read `CLAUDE.md` first.
 The look was not changed.
 
 ## What it does today
-Twelve nav buttons: Today, Plan Month, Shop, Kitchen, Meals, Storage, Prices, Workout, Recipes, Prep, Hacks, Log.
+Five tabs, each with sub-tabs: Today (Today, Log), Meals (Plan, Recipes, Bank, Prep, Targets), Shop (List, Kitchen, Prices, Storage), Train (Program, Extras), More (Hacks, Tactics, About). Delete-type buttons need two taps.
 
 **Meal prep side**
 - Rotating weekly batch-cook menus (Shawarma, Chilli Crisp, Elotes, Steak Bowl, Korean BBQ, Jalapeno Wrap, Saturday treats), with calories and macros per meal.
@@ -42,7 +42,7 @@ Twelve nav buttons: Today, Plan Month, Shop, Kitchen, Meals, Storage, Prices, Wo
 - Built for one person's plan. A new user cannot set their own calories, macros, foods, budget or equipment. This is the biggest blocker to selling it.
 - Meal prep and workouts share one file. They may work better as two apps, or one app with two clear halves. Decide after the market research.
 - Tests: `npm test` covers every section, the logs, persistence, failed saves and local dates. CI runs them on every push.
-- Emoji icons and the old look. The Graphite redesign is pending (starter prompt 3).
+- Some ALL CAPS emphasis words remain inside recipe and storage text (left alone under the recipe rule). Recipe emoji still sit in the data but are hidden.
 - No account and no sync. Backup is not built yet; add it the same way as Wardrobe and Skincare.
 
 ## Next steps

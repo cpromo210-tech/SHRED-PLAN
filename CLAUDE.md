@@ -2,8 +2,8 @@
 
 A fat-loss plan in one app: rotating batch-cook meal prep with macros and a priced grocery list, plus a calisthenics push, pull and legs program, with meal, weigh-in and workout logs.
 
-- Live (once the repo exists): https://cpromo210-tech.github.io/SHRED-PLAN/
-- Owner: Nate (cpromo210-tech). It was built for his own cut. Version 5 (Nov 2026) is bug fixes only on top of v4; the look has not been redesigned yet.
+- Live: https://cpromo210-tech.github.io/SHRED-PLAN/
+- Owner: Nate (cpromo210-tech). It was built for his own cut. The Graphite redesign shipped Dec 10, 2026: five tabs (Today, Meals, Shop, Train, More) with sub-tabs. The tab router is the `ROUTE` table near the end of `index.html`.
 - Read `HANDOFF.md` next for the current state, then `docs/DIRECTION.md` for where the app is going. DIRECTION wins where they differ.
 - Shred is ONE app: meal prep and workouts together. Never split it, even if an older note suggests it (owner's decision, Dec 10, 2026).
 - Long-term goal: anyone answers a short interview and gets their own meals, grocery list, cost and workouts. Built to sell on the App Store and Google Play. Market research is in the owner's vault: `Projects/Software/App Research/Meal Prep.md`, `Workout.md` and `00 Summary.md`.
