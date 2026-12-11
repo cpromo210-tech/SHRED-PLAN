@@ -4,11 +4,12 @@ A fat-loss plan in one app: rotating batch-cook meal prep with macros and a pric
 
 - Live (once the repo exists): https://cpromo210-tech.github.io/SHRED-PLAN/
 - Owner: Nate (cpromo210-tech). It was built for his own cut. Version 5 (Nov 2026) is bug fixes only on top of v4; the look has not been redesigned yet.
-- Read `HANDOFF.md` next for the current state and what to build next.
-- Long-term goal: turn the meal prep side and the workout side into real apps other people pay for. Market research is in the owner's vault: `Projects/Software/App Research/Meal Prep.md` and `Workout.md`.
+- Read `HANDOFF.md` next for the current state, then `docs/DIRECTION.md` for where the app is going. DIRECTION wins where they differ.
+- Shred is ONE app: meal prep and workouts together. Never split it, even if an older note suggests it (owner's decision, Dec 10, 2026).
+- Long-term goal: anyone answers a short interview and gets their own meals, grocery list, cost and workouts. Built to sell on the App Store and Google Play. Market research is in the owner's vault: `Projects/Software/App Research/Meal Prep.md`, `Workout.md` and `00 Summary.md`.
 
-## Content freeze
-The owner plans to upload a cookbook. Until then, do not rewrite recipes, prices, macros or the workout program. Bug fixes, tests and the redesign are fine. Every recipe, price and exercise stays.
+## Recipes and the cookbook
+The owner will upload a cookbook as the source library for more recipes. Until then, keep every current recipe, price, macro and exercise. Bug fixes, tests, the redesign and the data model are fine. When recipes are added, follow the copyright rule in `docs/DIRECTION.md`: new wording, no copied text or photos.
 
 ## Saved data: never break it
 - localStorage keys use the prefix `shred5` (`FV` and `TV` in the code are both `'shred5'`, as `shred5_<key>`). Three older plain keys are also used: `bf_log`, `intro_seen`, `tracker_today`.
