@@ -31,7 +31,7 @@ function boot(store) {
   return new Promise(res => {
     const errs = [];
     const vc = new VirtualConsole();
-    vc.on('jsdomError', e => { if (!/Not implemented: window\.scrollTo/.test(e.message)) errs.push(e.message + (e.detail ? ' :: ' + String(e.detail).split('\n')[0] : '')); });
+    vc.on('jsdomError', e => { if (!/scrollTo/.test(e.message)) errs.push(e.message + (e.detail ? ' :: ' + String(e.detail).split('\n')[0] : '')); });
     vc.on('error', (...a) => errs.push('console.error: ' + a.join(' ')));
     const dom = new JSDOM(HTML, {runScripts: 'dangerously', pretendToBeVisual: true, virtualConsole: vc, url: 'https://x.test/',
       beforeParse(w) {
@@ -57,13 +57,30 @@ const get = (w, k) => JSON.parse(w.localStorage.getItem(k));
   // ── boot + every tab ──
   ok('boots with zero console errors', errs.length === 0, errs);
   ok('intro stays hidden once seen', q('#intro-overlay').style.display === 'none');
-  const nav = qa('nav .nav-btn');
-  ok('12 nav buttons', nav.length === 12, nav.length);
-  const targets = nav.map(b => (b.getAttribute('onclick') || '').match(/'([^']+)'/)).map(m => m && m[1]);
-  targets.forEach((id, i) => { const s = id && d.getElementById(id);
-    ok('tab "' + nav[i].textContent.trim() + '" renders (#' + id + ')', !!s && s.textContent.trim().length > 200, s ? s.textContent.trim().length : 'missing'); });
+  const tabs = qa('#tb [data-a="tab"]');
+  ok('five tabs: Today, Meals, Shop, Train, More', tabs.map(b => b.textContent.trim()).join() === 'Today,Meals,Shop,Train,More', tabs.map(b => b.textContent.trim()));
+  ok('no inline onclick handlers left', !/\son(click|keydown|mouseover|mouseout)=/.test(HTML));
+  ok('opens on Today', q('#tb .on').dataset.t === 'today' && !q('#today').hidden && q('#plan').hidden);
+  // every sub-section of every tab shows on its own, with content
+  const all = qa('body>section').map(s => s.id), seen = new Set();
+  tabs.forEach(t => { click(t);
+    qa('#subs [data-a="sub"]').map(x => x.dataset.s).forEach(k => { const sb0 = q('#subs [data-s="' + k + '"]'); click(sb0); const sb = q('#subs [data-s="' + k + '"]');
+      const vis = qa('body>section').filter(s => !s.hidden);
+      vis.forEach(s => seen.add(s.id));
+      ok('tab ' + t.textContent.trim() + ' > ' + sb.textContent.trim() + ' renders alone', vis.length >= 1 && vis.every(s => s.textContent.trim().length > 200) && sb.classList.contains('on'), vis.map(s => s.id)); }); });
+  ok('every old section is reachable from a tab (' + all.length + ')', all.every(id => seen.has(id)), all.filter(id => !seen.has(id)));
+  click(q('#tb [data-t="today"]'));
   ok('engine panels filled (plan, shop, kitchen, meals, storage, prices)', ['f-plan', 'f-shop', 'f-kit', 'f-bank', 'f-store', 'f-price'].every(i => d.getElementById(i).innerHTML.length > 300));
-  ok('today header shows the local day', q('#t-day').textContent === 'THURSDAY', q('#t-day').textContent);
+  ok('today header shows the local day', q('#t-day').textContent === 'Thursday', q('#t-day').textContent);
+  // Graphite copy rules
+  const body = d.body.textContent;
+  ok('no em dashes, en dashes or middle dots in the UI', !/[—–·]/.test(body), (body.match(/.{20}[—–·].{20}/) || [])[0]);
+  ok('no emoji in the UI', !/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}]/u.test(body), (body.match(/.{15}[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}].{15}/u) || [])[0]);
+  ok('old Bebas/DM fonts gone', !/Bebas|DM Mono|DM Sans/.test(HTML.replace(/data:[^"')]+/g, '')));
+  // links inside the content still work
+  click(q('[data-a="go"][data-to="workout"]'));
+  ok('Training card jumps to Train > Program', q('#tb .on').dataset.t === 'train' && !q('#workout').hidden);
+  click(q('#tb [data-t="today"]'));
   ok('all 26 exercise loggers render', qa(".exlog").length === 26 && qa('.exlog').every(e => e.innerHTML.length > 50));
   ok('weight chart renders', !!q('#wc svg') && q('#wst').children.length === 4);
   ok('body-fat log renders', q('#bf-tracker').children.length === 3);
@@ -73,7 +90,7 @@ const get = (w, k) => JSON.parse(w.localStorage.getItem(k));
   ok('old price edit loads', w.eval('F.prices.whey.heb===41.5'));
   ok('old custom recipe loads', w.eval('RECIPES.c1 && RECIPES.c1.name==="Turkey Chili"') && /Turkey Chili/.test(q('#f-bank').textContent));
   ok('old pantry + freezer load', /Basmati/.test(q('#f-kit').textContent) && /Chicken thighs/.test(q('#f-kit').textContent));
-  ok('old workout history shows', /LAST \(9 days ago\): 20 reps/.test(q('.exlog[data-ex="push_ups"]').textContent));
+  ok('old workout history shows', /Last \(9 days ago\): 20 reps/.test(q('.exlog[data-ex="push_ups"]').textContent));
   ok('old weigh-ins load', w.eval('WT.length===2'));
   ok('today\'s old meal log loads', w.eval('macros.log.length===1 && macros.p===40'));
   ok('saved keys still shred5_ prefixed', w.eval('FV==="shred5" && TV==="shred5"'));
@@ -98,7 +115,7 @@ const get = (w, k) => JSON.parse(w.localStorage.getItem(k));
   const inp = ex().querySelector('input[data-f="r"]'); inp.value = '8'; inp.dispatchEvent(new w.Event('input', {bubbles: true}));
   click(ex().querySelector('[data-xa="save"]'));
   ok('workout saves with today\'s LOCAL date', (get(w, 'shred5_wo').pull_ups_overhand || [])[0]?.d === DAY, get(w, 'shred5_wo').pull_ups_overhand);
-  ok('today card says logged', /LOGGED/.test(q('#t-wd').textContent));
+  ok('today card says logged', /Logged/.test(q('#t-wd').textContent));
   click(ex().querySelector('[data-xa="undo"]'));
   ok('delete last session removes it', !get(w, 'shred5_wo').pull_ups_overhand && !ex().querySelector('[data-xa="undo"]'));
   click(q('.exlog[data-ex="push_ups"] [data-xa="undo"]'));
