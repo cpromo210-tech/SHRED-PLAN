@@ -1,0 +1,51 @@
+# Shred Plan: read this first
+
+A fat-loss plan in one app: rotating batch-cook meal prep with macros and a priced grocery list, plus a calisthenics push, pull and legs program, with meal, weigh-in and workout logs.
+
+- Live (once the repo exists): https://cpromo210-tech.github.io/SHRED-PLAN/
+- Owner: Nate (cpromo210-tech). It was built for his own cut. Version 5 (Nov 2026) is bug fixes only on top of v4; the look has not been redesigned yet.
+- Read `HANDOFF.md` next for the current state and what to build next.
+- Long-term goal: turn the meal prep side and the workout side into real apps other people pay for. Market research is in the owner's vault: `Projects/Software/App Research/Meal Prep.md` and `Workout.md`.
+
+## Content freeze
+The owner plans to upload a cookbook. Until then, do not rewrite recipes, prices, macros or the workout program. Bug fixes, tests and the redesign are fine. Every recipe, price and exercise stays.
+
+## Saved data: never break it
+- localStorage keys use the prefix `shred5` (`FV` and `TV` in the code are both `'shred5'`, as `shred5_<key>`). Three older plain keys are also used: `bf_log`, `intro_seen`, `tracker_today`.
+- The grocery checklist state persists as `shred5_rck`.
+- Do not rename any of these. Migrate old shapes if a field changes.
+
+## Test
+There are no tests yet. Starter prompt 2 in `docs/PROMPTS.md` adds them, modelled on the Wardrobe- and SKINCARE repos.
+
+## Hard rules (every change)
+1. The app is one self-contained file: `index.html` at the repo root. No build step, no external scripts except the Google Fonts link. It must work offline.
+2. Never rename the localStorage prefix (see "Saved data" below). The owner's real data lives under it on his iPhone. Changing it wipes his app.
+3. Never use `confirm()`, `alert()` or `prompt()`. iOS home-screen apps block them. Use two-tap in-page confirms and the toast with Undo.
+4. Save on every change. If a save fails (storage full), show a loud red toast. Never fail silently.
+5. Dates are local: build `YYYY-MM-DD` from `getFullYear/getMonth/getDate`. Never `toISOString()` (it gives the wrong day at night in Texas).
+6. Inputs are 16px or larger so iPhone does not zoom.
+7. Copy: plain words, sentence case, short active sentences. No em dashes, no en dashes, no middle dots, no emoji icons. Icons are inline lucide SVG paths.
+8. Click handling is delegated through `data-a="action"` attributes. No inline `onclick`.
+9. Never remove a feature the app already has unless the owner says so.
+10. Any change to how it looks: take 390x844 screenshots (Playwright, deviceScaleFactor 2) and show the owner BEFORE shipping.
+11. Run the tests before saying something works. Add a test for every new feature.
+12. Never touch anything ADMT (the ADMT vault, admt-* repos, ADMT data).
+13. Ask the owner before anything that costs money, creates an account, or changes DNS or settings.
+
+## How to work and ship
+- Work on a branch. Commit to `main` only when the owner says "ship".
+- Before shipping, tag the current live version so it can be restored: `git tag keep-YYYYMMDD && git push origin --tags`.
+- GitHub Pages publishes `index.html` from `main` within about a minute. The URL never changes, so the owner's Home Screen icon keeps working.
+- After every ship, give the owner the live link and tell him to pull down to refresh once.
+- Commit messages: short, what changed and why.
+
+## Design system: Graphite (approved Nov 2026)
+True black, graphite cards, one sand accent. Hanken Grotesk (Google Fonts, system fallback).
+```
+--bg:#000; --card:#131313; --card2:#1C1C1C; --line:#1F1F1F; --line2:#2E2E2E;
+--txt:#F4F2EE; --mid:#8F8B84; --dim:#55524D; --sand:#DCC7A3; --ink:#16130E;
+--warn:#E0A458; --bad:#E5675B
+```
+Cards: radius 22px, 1px border. Header: a small muted line, then a 28px sentence headline with a muted second line. Floating pill tab bar at the bottom (active tab is a light pill with icon and label; others icon only). Segmented pill controls. Minimum font 12px. Safe-area insets, theme-color and apple-mobile-web-app metas, `prefers-reduced-motion`, `:focus-visible`.
+The owner's taste: professional, not cartoony, not "AI looking", likes black. Look at popular real apps for reference, not templates.
