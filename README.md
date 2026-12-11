@@ -9,4 +9,4 @@ Live: https://cpromo210-tech.github.io/SHRED-PLAN/
 - Building on it with Claude Code: start with `CLAUDE.md`, then `HANDOFF.md`, then `docs/PROMPTS.md`.
 
 ## Where it's going
-One app, meal prep and workouts together. Anyone answers a short interview and gets their own meals, grocery list, cost and workouts. Recipes grow from a cookbook and online research, rewritten in our own words. Full plan: `docs/DIRECTION.md`.
+One app, meal prep and workouts together. Anyone answers a short interview and gets their own meals, grocery list, cost and workouts. Recipes grow from a cookbook and online research, with no photos or stories and every step rewritten in our own words. Full plan: `docs/DIRECTION.md`.

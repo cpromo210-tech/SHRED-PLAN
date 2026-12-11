@@ -9,7 +9,7 @@ A fat-loss plan in one app: rotating batch-cook meal prep with macros and a pric
 - Long-term goal: anyone answers a short interview and gets their own meals, grocery list, cost and workouts. Built to sell on the App Store and Google Play. Market research is in the owner's vault: `Projects/Software/App Research/Meal Prep.md`, `Workout.md` and `00 Summary.md`.
 
 ## Recipes and the cookbook
-The owner will upload a cookbook as the source library for more recipes. Until then, keep every current recipe, price, macro and exercise. Bug fixes, tests, the redesign and the data model are fine. When recipes are added, follow the copyright rule in `docs/DIRECTION.md`: new wording, no copied text or photos.
+The owner will upload a cookbook as the source library for more recipes. Until then, keep every current recipe, price, macro and exercise. Bug fixes, tests, the redesign and the data model are fine. When recipes are added, follow the copyright rule in `docs/DIRECTION.md`: no photos, no stories or headnotes, and every instruction rewritten in our own words.
 
 ## Saved data: never break it
 - localStorage keys use the prefix `shred5` (`FV` and `TV` in the code are both `'shred5'`, as `shred5_<key>`). Three older plain keys are also used: `bf_log`, `intro_seen`, `tracker_today`.

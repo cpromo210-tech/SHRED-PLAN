@@ -21,7 +21,7 @@ The owner's own answers produce exactly today's v5 plan. Seed his profile so not
 
 ## Recipes and the cookbook
 - The owner will upload a cookbook he is buying. It is the source library for more recipes, alongside recipes researched online.
-- **Copyright rule.** Do not copy cookbook or website text, photos or exact recipe wording into the app. Ingredient lists and quantities are generally treated as facts, but the instructions, headnotes and photos belong to the author. For every recipe: write new instructions in your own words, adjust the ingredients and method, and use your own photos or none. Keep a `source` note on each recipe for the owner's records. Before the app is sold, flag this for a lawyer check. The cookbook's own license page may also say what is allowed.
+- **Copyright rule (owner's decision).** Recipes in the app have no photos and no stories or headnotes. Every instruction is rewritten in our own words. Adjust the ingredients and method to fit the plan (macros, swaps, batch prep), and never paste cookbook or website text. Ingredient lists and quantities are generally treated as facts; the wording, stories and photos belong to the author, so none of those come in. Keep a private `source` note on each recipe for the owner's records. Flag for a lawyer check before the app is sold.
 - Store recipes as data (JSON inside `index.html`), not hard-coded screens. Each recipe has:
   - ingredients with grams;
   - servings;
