@@ -645,7 +645,7 @@ footer{padding:32px 20px;text-align:center;color:var(--dim2);font-family:'DM Mon
 // Show intro on first visit, hide after
 function dismissIntro(){
   document.getElementById('intro-overlay').style.display='none';
-  localStorage.setItem('intro_seen','1');
+  try{localStorage.setItem('intro_seen','1');}catch(e){if(window.sToast)sToast('NOT SAVED. Storage is full or blocked.',1);}
 }
 // Check if already seen — but always show on fresh load for now (remove the check to always show)
 window.addEventListener('DOMContentLoaded',()=>{
@@ -3706,12 +3706,13 @@ function logBF(){
   bfLog.push({label:lbl, bf:val});
   document.getElementById('bf-input').value='';
   document.getElementById('bf-label').value='';
-  localStorage.setItem('bf_log', JSON.stringify(bfLog));
+  saveBF();
   renderBF();
 }
+function saveBF(){try{localStorage.setItem('bf_log', JSON.stringify(bfLog));}catch(e){if(window.sToast)sToast('NOT SAVED. Storage is full or blocked.',1);}}
 function clearBF(){
   bfLog = [{label:'Start',bf:20}];
-  localStorage.setItem('bf_log', JSON.stringify(bfLog));
+  saveBF();
   renderBF();
 }
 function renderBF(){
@@ -4298,7 +4299,7 @@ const DP={0:{n:'REST',s:'MPS is still running from the week. Do nothing.',c:'--d
 
 const today=()=>(function(){const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');})();
 const last=e=>{const h=WO[e];return(h&&h.length)?h[h.length-1]:null;};
-const ago=d=>{const n=Math.round((new Date()-new Date(d+'T00:00:00'))/86400000);
+const ago=d=>{const t=new Date(),n=Math.round((new Date(t.getFullYear(),t.getMonth(),t.getDate())-new Date(d+'T00:00:00'))/86400000);
   return n===0?'today':n===1?'yesterday':n+' days ago';};
 function best(e){let b=0;(WO[e]||[]).forEach(s=>s.sets.forEach(x=>{
   const v=(x.w>0)?x.w*x.r:x.r; if(v>b)b=v;}));return b;}
