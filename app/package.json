@@ -32,7 +32,7 @@
     "ios": "expo start --ios",
     "web": "expo start --web",
     "typecheck": "tsc --noEmit",
-    "test": "node --test src",
+    "test": "node --test 'src/**/*.test.ts'",
     "build": "expo export -p web"
   },
   "private": true
