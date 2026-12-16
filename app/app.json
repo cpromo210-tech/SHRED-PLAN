@@ -1,0 +1,40 @@
+{
+  "expo": {
+    "name": "Shred",
+    "slug": "shred",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "dark",
+    "ios": {
+      "supportsTablet": true
+    },
+    "android": {
+      "adaptiveIcon": {
+        "backgroundColor": "#000000",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      },
+      "predictiveBackGestureEnabled": false
+    },
+    "web": {
+      "favicon": "./assets/favicon.png",
+      "output": "static",
+      "bundler": "metro",
+      "backgroundColor": "#000000",
+      "themeColor": "#000000",
+      "name": "Shred"
+    },
+    "plugins": [
+      "expo-router",
+      "expo-font"
+    ],
+    "scheme": "shred",
+    "backgroundColor": "#000000",
+    "experiments": {
+      "typedRoutes": true,
+      "baseUrl": "/SHRED-PLAN"
+    }
+  }
+}
