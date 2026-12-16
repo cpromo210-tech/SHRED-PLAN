@@ -1,4 +1,4 @@
-STATUS: FREE
+STATUS: IN USE by Codex on codex/readme-pointer since 2026-12-16 15:19 -06:00
 
 # HANDOFF (newest entry on top)
 
