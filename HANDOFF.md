@@ -1,4 +1,4 @@
-STATUS: FREE
+STATUS: IN USE by Claude Code on claude/expo-foundation since 2026-12-16
 
 # HANDOFF (newest entry on top)
 
