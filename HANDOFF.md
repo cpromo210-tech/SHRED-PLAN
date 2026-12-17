@@ -1,8 +1,13 @@
-STATUS: FREE
+Whose turn it is: run the turn command in AGENTS.md with `status`.
 
 # HANDOFF (newest entry on top)
 
-Each entry: date, tool, branch, what got done, what is half-done, exact next step, anything broken, commands to verify. The first line is the lock (see AGENTS.md, Session protocol).
+Each entry: date, tool, branch, what got done, what is half-done, exact next step, anything broken, commands to verify.
+
+## 2026-12-16 Claude Code, branch claude/expo-foundation: one folder, one branch, take turns
+- Done: Nate wants Claude Code, Codex and Antigravity to take turns in this folder, like Sunrush. `AGENTS.md` now uses one shared turn command in place of the STATUS line and separate branches.
+- No app code changed. Older notes below may still mention the STATUS line. Ignore that part.
+- Exact next step: the same as in the entry below.
 
 ## 2026-12-16 Claude Code, branch claude/expo-foundation
 - Decision: Nate chose an Expo rebuild (Expo 58, React Native, TypeScript, Expo Router). The new app lives in `app/`. The live v5 `index.html` at the root is untouched and stays live until the Expo web build is ready to replace it.
