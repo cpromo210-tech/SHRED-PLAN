@@ -4,6 +4,12 @@ STATUS: FREE
 
 Each entry: date, tool, branch, what got done, what is half-done, exact next step, anything broken, commands to verify. The first line is the lock (see AGENTS.md, Session protocol).
 
+## 2026-12-16 Codex, branch codex/readme-pointer
+- The README now directs Claude Code, Codex and Gemini to read `AGENTS.md` first, then `HANDOFF.md`.
+- All tests passed. No work remains in the brief and there are no known issues.
+- Next, Claude Code reviews the two files. Any merge needs Nate's approval.
+- Verify with `git diff main --stat` and `npm install && npm test`.
+
 ## 2026-12-14 Claude Code, branch setup/multi-agent
 - Done: shared setup so Claude Code, Codex and Gemini can each continue this app: AGENTS.md (rules for all three), CLAUDE.md and GEMINI.md pointers, this lock line, docs/HOW-IT-WORKS.md, docs/DECISIONS.md, docs/briefs/, wider .gitignore and .env.example (names only). The old CLAUDE.md app notes now live in AGENTS.md Part 1, unchanged.
 - Half-done: the local pre-push hook that blocks pushes to `main` comes in the next setup step.
